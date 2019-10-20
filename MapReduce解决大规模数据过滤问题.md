@@ -12,7 +12,8 @@
 - 首先：将600亿的网页进行处理存储到hdfs(csv格式)字段分别为格式为(urlid, url), 文件路径记为file1; 600亿网页出链打平（6000亿结果）存储到hdfs（csv格式），字段为(urlid, anchor, url), 文件路径记为file2; 其中urlid均为url进行long型转换的结果。
 - 其次：在map阶段我们对来自file1的， 我们给其打上标签"1"; 来自file2的， 我们给其打上标签"2";
 - 最后：在reduce阶段，我们对相同key的结果进行处理， 我们判断如果同一个key的结果中，既含有标签"1"又含有标签"2"则对结果进行保留， 如果只含有标签"2"则把对应结果抛弃。
-### 代码
+### 伪代码
+**只给出代码主要框架，删除了具体细节（涉及工作）**
 `
 package xxx;
 
@@ -40,7 +41,7 @@ import java.util.Map;
 /**
  * AnchorTextAnalyzer class for anchot text analyzer
  *
- * @author wangyizhong1@huawei.com
+ * @author wangyizhong
  * @since 2019-08-21
  */
 public class AnchorTextAnalyzer {
@@ -218,177 +219,95 @@ public class AnchorTextAnalyzer {
             }
             if (isBoth) {
                 if (anchorCounts.size() > 0) {
-                    saveSiteCountAndRatio(key, maps, anchorCounts);
+                   // saveSiteCountAndRatio(key, maps, anchorCounts);
+					// mos.write(key, new Text(sb.toString()), baseOutputPath + "/scoreResult/" + prefix);
+					
                 }
-                writeAnchorResult(key, context, maps, anchorCounts);
+                // writeAnchorResult(key, context, maps, anchorCounts);
+				// mos.write(key, new Text(text), baseOutputPath + "/siteSave/" + prefix);
             }
         }
 
-        private void writeAnchorResult(
-            LongWritable key,
-            Context context,
-            HashMap<String, HashMap<Long, Long>> maps,
-            HashMap<String, Long> anchorCounts) throws InterruptedException, IOException {
-            ArrayList<Tuple2<String, Double>> result = caculateAnchorWeight(maps, anchorCounts);
-            if (result.size() > 0) {
-                Collections.sort(result, (t1, t2) -> t2.getSecond().compareTo(t1.getSecond()));
-                // get topN result
-                List<Tuple2<String, Double>> tmpList = result.subList(0, Math.min(topN, result.size()));
-                double maxV = 0.0;
-                for (Tuple2<String, Double> elem : tmpList) {
-                    if (elem.getSecond() > maxV) {
-                        maxV = elem.getSecond();
-                    }
-                }
-                StringBuilder sb = new StringBuilder();
-                for (int index = 0; index < tmpList.size(); index++) {
-                    Tuple2<String, Double> tuple2 = tmpList.get(index);
-                    if (index != tmpList.size() - 1) {
-                        sb.append(tuple2.getFirst());
-                        sb.append(innerSeparator);
-                        sb.append(tuple2.getSecond() / maxV);
-                        sb.append(innerSeparator);
-                        sb.append("3");
-                        sb.append(outterSeparator);
-                    } else {
-                        sb.append(tuple2.getFirst());
-                        sb.append(innerSeparator);
-                        sb.append(tuple2.getSecond() / maxV);
-                        sb.append(innerSeparator);
-                        sb.append("3");
-                    }
-                }
-                if (sb.toString().length() > 0) {
-                    mos.write(key, new Text(sb.toString()), baseOutputPath + "/scoreResult/" + prefix);
-                }
-            }
-        }
-
-        private String getTimeStamp() {
-            return Long.toString(System.currentTimeMillis());
-        }
-
-        private void saveSiteCountAndRatio(
-            LongWritable key,
-            HashMap<String, HashMap<Long, Long>> map,
-            HashMap<String, Long> anchorCount) throws InterruptedException, IOException {
-            long totalCnt = 0L;
-            Iterator<Map.Entry<String, Long>> anchorIter = anchorCount.entrySet().iterator();
-            while (anchorIter.hasNext()) {
-                Map.Entry<String, Long> entry = anchorIter.next();
-                totalCnt += entry.getValue();
-            }
-            HashSet<Long> siteSet = new HashSet<>();
-            Iterator<Map.Entry<String, HashMap<Long, Long>>> idIterator = map.entrySet().iterator();
-            while (idIterator.hasNext()) {
-                Map.Entry<String, HashMap<Long, Long>> entries = idIterator.next();
-                HashMap<Long, Long> siteValues = entries.getValue();
-                Iterator<Map.Entry<Long, Long>> iterator = siteValues.entrySet().iterator();
-                while (iterator.hasNext()) {
-                    Map.Entry<Long, Long> entry1 = iterator.next();
-                    siteSet.add(entry1.getKey());
-                }
-            }
-            int siteNum = 0;
-            siteNum = siteSet.size();
-            double value = siteNum * 1.0 / totalCnt;
-            String text = siteNum + TAG_SEP + totalCnt + TAG_SEP
-                + String.format(Locale.ENGLISH, "%.3f", value);
-            mos.write(key, new Text(text), baseOutputPath + "/siteSave/" + prefix);
-        }
-
-        private ArrayList<Tuple2<String, Double>> caculateAnchorWeight(
-            HashMap<String, HashMap<Long, Long>> map,
-            HashMap<String, Long> anchorCount) {
-            ArrayList<Tuple2<String, Double>> result = new ArrayList<>();
-            Iterator<Map.Entry<String, HashMap<Long, Long>>> iter = map.entrySet().iterator();
-            while (iter.hasNext()) {
-                Map.Entry<String, HashMap<Long, Long>> entries = iter.next();
-                String anchor = entries.getKey();
-                if (!anchorCount.containsKey(anchor)) {
-                    continue;
-                }
-                if ("on".equals(secondFilter) && secondFilter(anchorCount.get(anchor), anchor)) {
-                    continue;
-                }
-                HashMap<Long, Long> siteCounts = entries.getValue();
-                double giniImpurityScore = GINI_INIT_VALUE;
-                BigDecimal anchorCnt = new BigDecimal(anchorCount.get(anchor));
-                BigDecimal doubleOne = new BigDecimal(1.0);
-                double totalCnt = anchorCnt.multiply(doubleOne).doubleValue();
-                if (siteCounts.entrySet().size() > giniImNum) {
-                    giniImpurityScore -= 1.0 / siteCounts.entrySet().size();
-                } else {
-                    Iterator<Map.Entry<Long, Long>> iterator = siteCounts.entrySet().iterator();
-                    while (iterator.hasNext()) {
-                        Map.Entry<Long, Long> entry1 = iterator.next();
-                        long siteCnt = entry1.getValue();
-                        double score = siteCnt / totalCnt;
-                        giniImpurityScore -= score * score;
-                    }
-                }
-                double weight = 1.0 * totalCnt * giniImpurityScore;
-                result.add(new Tuple2<>(anchor, weight));
-            }
-            return result;
-        }
-
-        /**
-         * isChinese
-         *
-         * @param sigChar char
-         * @return true|false
-         */
-        public static boolean isChinese(char sigChar) {
-            Character.UnicodeBlock ub = Character.UnicodeBlock.of(sigChar);
-            boolean isChinese = false;
-            isChinese = isChinese || ub == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS;
-            isChinese = isChinese || ub == Character.UnicodeBlock.CJK_COMPATIBILITY_IDEOGRAPHS;
-            isChinese = isChinese || ub == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS_EXTENSION_A;
-            isChinese = isChinese || ub == Character.UnicodeBlock.GENERAL_PUNCTUATION;
-            isChinese = isChinese || ub == Character.UnicodeBlock.CJK_SYMBOLS_AND_PUNCTUATION;
-            isChinese = isChinese || ub == Character.UnicodeBlock.HALFWIDTH_AND_FULLWIDTH_FORMS;
-            return isChinese;
-        }
-
-        /**
-         * filter by totalCnt and length of anchor
-         *
-         * @param totalCnt total count
-         * @param anchor anchor text
-         * @return true|false
-         */
-        public boolean secondFilter(long totalCnt, String anchor) {
-            int chMinLength = ZH_MIN_LENGTH;
-            int otherMinLength = OTHER_MIN_LENGTH;
-            if (totalCnt > minAnchor) {
-                return false;
-            }
-            boolean isFilter = false;
-            char[] charArrays = anchor.toCharArray();
-            SecureRandom rand = new SecureRandom();
-            int chZh = 0;
-            for (int index = 0; index < INDEX_FIFTH; index++) {
-                int randIndex = rand.nextInt(charArrays.length);
-                if (isChinese(charArrays[randIndex])) {
-                    chZh += 1;
-                }
-            }
-            boolean isCh = false;
-            if (chZh >= INDEX_SECOND) {
-                isCh = true;
-            }
-            if (isCh) {
-                if (anchor.length() <= chMinLength) {
-                    isFilter = true;
-                }
-            } else {
-                if (anchor.split(BLANK).length <= otherMinLength) {
-                    isFilter = true;
-                }
-            }
-            return isFilter;
-        }
     }
 }
+// 调用入口类
+package xxx;
+
+import org.apache.hadoop.conf.Configured;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.LongWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapred.JobConf;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.lib.input.CombineTextInputFormat;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+import org.apache.hadoop.mapreduce.lib.output.LazyOutputFormat;
+import org.apache.hadoop.mapreduce.lib.output.TextOutputFormat;
+import org.apache.hadoop.util.Tool;
+import org.apache.hadoop.util.ToolRunner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.IOException;
+
+/**
+ * AnchorTextAnalyzerMrMain
+ *
+ * @author wangyizhong1
+ * @since 2019-08-23
+ */
+public class AnchorTextAnalyzerMrMain extends Configured implements Tool {
+    private static final Logger logger = LoggerFactory.getLogger(AnchorTextAnalyzerMrMain.class);
+    private static final int ARGS_LENGTH = 4;
+    private static final int MIN_ANCHOR_INDEX = 2;
+    private static final int SITE_COUNT_INDEX = 3;
+    private static final int SECOND_FILTER_INDEX = 4;
+
+    /**
+     * main entry
+     *
+     * @param args args
+     * @throws Exception exception
+     */
+    public static void main(String[] args) throws Exception {
+        System.exit(ToolRunner.run(null, new AnchorTextAnalyzerMrMain(), args));
+    }
+
+    @Override
+    public int run(String[] args) throws IOException, InterruptedException, ClassNotFoundException {
+        JobConf conf = new JobConf(getConf());
+        conf.setJobName("AnchorTextAnalyzerMrMain");
+        if (args.length > ARGS_LENGTH) {
+            conf.set("minAnchor", args[MIN_ANCHOR_INDEX]);
+            conf.set("baseOutputPath", args[SITE_COUNT_INDEX]);
+            conf.set("secondFilter", args[SECOND_FILTER_INDEX]);
+        } else {
+            conf.set("minAnchor", "4");
+            conf.set("siteCountPath", "/tmp/xxx");
+            conf.set("secondFilter", "off");
+        }
+
+        Job job = Job.getInstance(conf);
+        job.setJarByClass(AnchorTextAnalyzerMrMain.class);
+
+        job.setOutputKeyClass(LongWritable.class);
+        job.setOutputValueClass(Text.class);
+
+        job.setMapperClass(AnchorTextAnalyzer.AnchorTextAnalyzerMapper.class);
+        job.setReducerClass(AnchorTextAnalyzer.AnchorTextAnalyzerReducer.class);
+
+        job.setInputFormatClass(CombineTextInputFormat.class);
+        job.setOutputFormatClass(TextOutputFormat.class);
+        LazyOutputFormat.setOutputFormatClass(job, TextOutputFormat.class);
+        job.setOutputValueClass(Text.class);
+
+        FileInputFormat.setInputPaths(job, args[0]);
+        FileOutputFormat.setOutputPath(job, new Path(args[1]));
+
+        job.waitForCompletion(true);
+        return 0;
+    }
+}
+
 `
