@@ -21,7 +21,6 @@ dmlc-core(参考[4])是一个C++编写的优秀分布式机器学习库，里面
          其次，对LightLDA源码进行改写，将读写本地文件的方式改成读写HDFS方式。
 最后，在编译LightLDA时候，将libdmlc.a静态库链接进来，完成LightLDA和HDFS结合。
          最终LightLDA训练过程是一个和Spark&Hdfs配合的过程，如下图所示：
-
 ## LightLDA分布式集群部署 ##
 LightLDA加了C++11特性，依赖gcc 5.0以上，因此首先确保机器的gcc是5以上的，如果不是请升级到gcc 5.0以上，我用的是5.5.0。通常LightLDA安装可以参考[5]。接下篇幅主要讲修改源码后支持和HDFS交互的LightLDA如何安装。
 **前提条件**
@@ -37,6 +36,7 @@ CLASSPATH需要包含hadoop下的include/lib等目录，因为dmlc-core在编译
 ``` CLASSPATH=${JAVA_HOME}/lib:${JRE_HOME}/lib
 CLASSPATH=${CLASSPATH}":"`find ${HADOOP_HOME}/share/hadoop | awk '{path=path":"$0}END{print path}'`"
 export CLASSPATH
+```
 ### 4.2 LightLDA源码编译 ###
 修改后的源码地址: https://xxx/xxx/lightlda/tree/master
 修改后的LightLDA源码编译主要包括: dmc-core编译、multiverso和LightLDA编译。为了让LightLDA和hdfs结合， 对每个模块的Makefile进行了修改。
