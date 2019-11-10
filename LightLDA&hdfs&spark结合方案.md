@@ -15,14 +15,14 @@ LightLDA(https://www.dmtk.io/lightlda.html) 是微软基于DMTK（分布式机�
 数据预处理，切分、拷贝使我们的工作变得低效。如果LightLDA能直接读写HDFS，再利用Spark的分布式处理能力对数据进行预处理及结果收集， 必然给我们工作带来效率提升。
 基于这个思路，我们有了改造LightLDA源码让其支持和HDFS交互。
 **DMLC-CORE**
-dmlc-core(参考[4])是一个C++编写的优秀分布式机器学习库，里面就包括HDFS读写模块。因此我们将dmlc-core的能力引入LightLDA达到直接读写HDFS的目的。
+dmlc-core(参考[4])是一个C++编写的优秀分布式机器学习库，里面就包括HDFS读写模块。因此我们将dmlc-core的能力引入LightLDA达到直接读写HDFS的目的。</br>
 **结合思路**
-         首先，对dmlc-core进行编译，打出libdmlc.a静态库
-         其次，对LightLDA源码进行改写，将读写本地文件的方式改成读写HDFS方式。
-最后，在编译LightLDA时候，将libdmlc.a静态库链接进来，完成LightLDA和HDFS结合。
-         最终LightLDA训练过程是一个和Spark&Hdfs配合的过程，如下图所示：
+- 首先，对dmlc-core进行编译，打出libdmlc.a静态库
+- 其次，对LightLDA源码进行改写，将读写本地文件的方式改成读写HDFS方式。
+- 最后，在编译LightLDA时候，将libdmlc.a静态库链接进来，完成LightLDA和HDFS结合。</br>
+最终LightLDA训练过程是一个和Spark&Hdfs配合的过程，如下图所示：
 ## 4 LightLDA分布式集群部署 ##
-LightLDA加了C++11特性，依赖gcc 5.0以上，因此首先确保机器的gcc是5以上的，如果不是请升级到gcc 5.0以上，我用的是5.5.0。通常LightLDA安装可以参考[5]。接下篇幅主要讲修改源码后支持和HDFS交互的LightLDA如何安装。
+LightLDA加了C++11特性，依赖gcc 5.0以上，因此首先确保机器的gcc是5以上的，如果不是请升级到gcc 5.0以上，我用的是5.5.0。通常LightLDA安装可以参考[5]。接下篇幅主要讲修改源码后支持和HDFS交互的LightLDA如何安装。</br>
 **前提条件**
 - 确保系统gcc 版本在5.0以上
 - 确保系统包含jdk/jre 并配置好JAVA_HOME/JRE_HOME
