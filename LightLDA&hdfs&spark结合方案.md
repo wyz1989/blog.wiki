@@ -1,6 +1,6 @@
-## LightLDA介绍 ## 
+## 1 LightLDA介绍 ## 
 LightLDA(https://www.dmtk.io/lightlda.html) 是微软基于DMTK（分布式机器学习计算框架）开发的大规模分布式LDA（主题模型）训练工具。LightLDA采用了数据并行和参数并行的方式，能利用少量机器训练在工业级数据上训练处主题模型。4.5千万document，80亿tokens, 1百万单词，1000个主题，4台机器半个小时可以训练出主题模型。以下是微软的性能测试结果：
-## LightLDA分布式训练过程 ##
+## 2 LightLDA分布式训练过程 ##
 完整的LightLDA训练过程包含如下几个步骤（详细步骤参考【2】）：
 - 将文档转换为libsvm格式
 - 为了支持分布式计算，数据并行，需要将libsvm文件切分成n份，n等于集群节点个数。
@@ -11,7 +11,7 @@ LightLDA(https://www.dmtk.io/lightlda.html) 是微软基于DMTK（分布式机�
 由上面流程可以看出，一个完整的训练过程主要工作在：
 - 数据预处理: libsvm格式处理、数据分片、dump_binary操作
 - 结果收集整合
-## LightLDA&HDFS结合 ##
+## 3 LightLDA&HDFS结合 ##
 数据预处理，切分、拷贝使我们的工作变得低效。如果LightLDA能直接读写HDFS，再利用Spark的分布式处理能力对数据进行预处理及结果收集， 必然给我们工作带来效率提升。
 基于这个思路，我们有了改造LightLDA源码让其支持和HDFS交互。
 **DMLC-CORE**
@@ -21,7 +21,7 @@ dmlc-core(参考[4])是一个C++编写的优秀分布式机器学习库，里面
          其次，对LightLDA源码进行改写，将读写本地文件的方式改成读写HDFS方式。
 最后，在编译LightLDA时候，将libdmlc.a静态库链接进来，完成LightLDA和HDFS结合。
          最终LightLDA训练过程是一个和Spark&Hdfs配合的过程，如下图所示：
-## LightLDA分布式集群部署 ##
+## 4 LightLDA分布式集群部署 ##
 LightLDA加了C++11特性，依赖gcc 5.0以上，因此首先确保机器的gcc是5以上的，如果不是请升级到gcc 5.0以上，我用的是5.5.0。通常LightLDA安装可以参考[5]。接下篇幅主要讲修改源码后支持和HDFS交互的LightLDA如何安装。
 **前提条件**
 - 确保系统gcc 版本在5.0以上
@@ -48,19 +48,13 @@ LightLDA编译参考脚本build.sh，主要对lightLDA和multiverso的Makefile�
 配置环境变量:
 将lightLDA 的bin目录和lib目录分别引入。
 ## 5 参考 ##
-1.       https://www.dmtk.io/lightlda.html
-
-2.       https://zhuanlan.zhihu.com/p/35271490
-
-3.       https://www.jianshu.com/p/b7033e792718
-
-4.       https://github.com/dmlc/dmlc-core
-
-5.       https://www.jianshu.com/p/0d1460309a95
-
-6.       https://blog.csdn.net/j3smile/article/details/7887826
-
-7.       https://blog.csdn.net/hanlaipeng11/article/details/75040123
+1. https://www.dmtk.io/lightlda.html
+2. https://zhuanlan.zhihu.com/p/35271490
+3. https://www.jianshu.com/p/b7033e792718
+4. https://github.com/dmlc/dmlc-core
+5. https://www.jianshu.com/p/0d1460309a95
+6. https://blog.csdn.net/j3smile/article/details/7887826
+7. https://blog.csdn.net/hanlaipeng11/article/details/75040123
 
  
 
