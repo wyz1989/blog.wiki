@@ -30,13 +30,18 @@ HashShuffleManager 的特点是每一个task都会生成与reduce task个数相�
 针对HashShuffleManager 小文件多的问题， 可以开启文件合并参数，spark.shuffle.consolidateFiles。 改方式的思想就是在同一个core执行的task复用buffer， 从而减少文件个数。 如stage 1共有50个task, stage 2共有100个task。 共有10个executor 每个executor的core配置为1， 那么对于stage 1 每个core会运行5个task， 这5个task 会共有buffer进行文件输出， 那么一个core最终输出100个文件， 10个executor最终输出1000个文件， 小于之前的5000个文件。 具体数据流图，如下图所示：
 ![优化HashShuffleManager](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093242331.png)
 #### SortShuffleManager
-SortShuffleManager 同样分为两种模式: 普通模式和bypass模式
+SortShuffleManager 同样分为两种模式: 普通模式和 bypass模式 </br>
 ** 普通模式 ** </br>
 ![SortShuffleManager普通模式](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243333.png)
+** 普通模式特点 ** </br>
+1. 引入5M的内存数据结构
+2. 排序，当内存数据结构超过阈值，会对数据进行排序
+3. 溢写到磁盘的时候，会先写到缓冲区，减少磁盘IO次数
+4. 最终一个task会产生一个大的文件和一个索引文件、索引文件会告诉后面的reduce task 需要的数据的start offset和end offset位置。
 ** Bypass模式 ** </br>
 触发bypass模式的条件 </br>
 - shuffle map task数量小于spark.shuffle.sort.bypassMergeThreshold参数的值。
-- 不是聚合类的shuffle算子(比如reduceByKey)。
+- 不是聚合类的shuffle算子(比如reduceByKey)。 </br>
 数据流图如下所示：
-![](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243333.png) 
- 
+![Bypass模式](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243333.png) 
+ bypass的模式一个特点就是不需要排序操作。
