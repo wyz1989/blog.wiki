@@ -17,3 +17,10 @@ Map的主要过程包括
 - reduce reduce任务计算
 - output 输出结果
 ## Spark Shuffle
+### ShuffleManager
+ShuffleManager 负责Shuffle过程的管理。 根据ShuffleManager机制不同，shuffle可以分为, HashShuffleManager和SortShuffleManager.
+#### HashShuffleManager
+HashShuffleManager 整个shuffle流图如下图所示：
+![HashShuffleManager](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093241330.png)
+HashShuffleManager 的特点是每一个task都会生成与reduce task个数相同的小文件。假设我前一个stage有50个task, 后一个stage有100个task，那么整个过程需要生成50*100=5000个小文件。 </br>
+HashShuffleManager问题 </br>
