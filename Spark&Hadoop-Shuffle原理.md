@@ -1,4 +1,4 @@
-## Shuffle
+## Shuffle 简介
 Shuffle是联系Map和Reduce的桥梁，每个Map根据reduce个数，会输出结果数据， 是shuffle write的过程；reduce从相应的map结果中fetch自己需要的数据就是shuffle read的过程。shuffle是不断的磁盘io的过程， shuffle效率高低影响任务执行的效率。
 ## Hadoop MapReduce Shuffle
 如下图所示是mapreduce的数据流图
@@ -23,4 +23,20 @@ ShuffleManager 负责Shuffle过程的管理。 根据ShuffleManager机制不同�
 HashShuffleManager 整个shuffle流图如下图所示：
 ![HashShuffleManager](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093241330.png)
 HashShuffleManager 的特点是每一个task都会生成与reduce task个数相同的小文件。假设我前一个stage有50个task, 后一个stage有100个task，那么整个过程需要生成50*100=5000个小文件。 </br>
-HashShuffleManager问题 </br>
+** HashShuffleManager问题 ** </br>
+- 小文件太多，频繁IO操作，效率低下
+- OOM风险，原因是读写文件，JVM需要维护大量文件句柄信息，很有可能造成OOM。
+#### 优化HashShuffleManager
+针对HashShuffleManager 小文件多的问题， 可以开启文件合并参数，spark.shuffle.consolidateFiles。 改方式的思想就是在同一个core执行的task复用buffer， 从而减少文件个数。 如stage 1共有50个task, stage 2共有100个task。 共有10个executor 每个executor的core配置为1， 那么对于stage 1 每个core会运行5个task， 这5个task 会共有buffer进行文件输出， 那么一个core最终输出100个文件， 10个executor最终输出1000个文件， 小于之前的5000个文件。 具体数据流图，如下图所示：
+![优化HashShuffleManager](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093242331.png)
+#### SortShuffleManager
+SortShuffleManager 同样分为两种模式: 普通模式和bypass模式
+** 普通模式 ** </br>
+![SortShuffleManager普通模式](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243333.png)
+** Bypass模式 ** </br>
+触发bypass模式的条件 </br>
+- shuffle map task数量小于spark.shuffle.sort.bypassMergeThreshold参数的值。
+- 不是聚合类的shuffle算子(比如reduceByKey)。
+数据流图如下所示：
+![](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243333.png) 
+ 
