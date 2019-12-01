@@ -33,11 +33,13 @@ HashShuffleManager 的特点是每一个task都会生成与reduce task个数相�
 SortShuffleManager 同样分为两种模式: 普通模式和 bypass模式  </br>
 ** 普通模式 **  </br>
 ![SortShuffleManager普通模式](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243333.png)
+</br>
 ** 普通模式特点 ** </br>
 1. 引入5M的内存数据结构
 2. 排序，当内存数据结构超过阈值，会对数据进行排序
 3. 溢写到磁盘的时候，会先写到缓冲区，减少磁盘IO次数
 4. 最终一个task会产生一个大的文件和一个索引文件、索引文件会告诉后面的reduce task 需要的数据的start offset和end offset位置。 </br>
+
 ** Bypass模式 ** </br>
 触发bypass模式的条件 </br>
 - shuffle map task数量小于spark.shuffle.sort.bypassMergeThreshold参数的值。
