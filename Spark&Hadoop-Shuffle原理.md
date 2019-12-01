@@ -23,7 +23,7 @@ ShuffleManager 负责Shuffle过程的管理。 根据ShuffleManager机制不同�
 HashShuffleManager 整个shuffle流图如下图所示：
 ![HashShuffleManager](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093241330.png)
 HashShuffleManager 的特点是每一个task都会生成与reduce task个数相同的小文件。假设我前一个stage有50个task, 后一个stage有100个task，那么整个过程需要生成50*100=5000个小文件。 </br>
-** HashShuffleManager问题 ** </br>
+##### HashShuffleManager问题
 - 小文件太多，频繁IO操作，效率低下
 - OOM风险，原因是读写文件，JVM需要维护大量文件句柄信息，很有可能造成OOM。
 #### 优化HashShuffleManager
@@ -31,15 +31,13 @@ HashShuffleManager 的特点是每一个task都会生成与reduce task个数相�
 ![优化HashShuffleManager](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093242331.png)
 #### SortShuffleManager
 SortShuffleManager 同样分为两种模式: 普通模式和 bypass模式  </br>
-** 普通模式 **  </br>
-![SortShuffleManager普通模式](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243333.png)
-</br>
+##### 普通模式
+![SortShuffleManager普通模式](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243333.png) </br>
 ** 普通模式特点 ** </br>
 1. 引入5M的内存数据结构
 2. 排序，当内存数据结构超过阈值，会对数据进行排序
 3. 溢写到磁盘的时候，会先写到缓冲区，减少磁盘IO次数
 4. 最终一个task会产生一个大的文件和一个索引文件、索引文件会告诉后面的reduce task 需要的数据的start offset和end offset位置。 </br>
-
 ** Bypass模式 ** </br>
 触发bypass模式的条件 </br>
 - shuffle map task数量小于spark.shuffle.sort.bypassMergeThreshold参数的值。
