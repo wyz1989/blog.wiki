@@ -3,7 +3,9 @@
 > [注意]：改参数不能设置过长也不能设置过短<br>
 1. 设置过短
 2. 设置过长
-`    long taskHeartbeatTimeOut = conf.getLong(
+
+```    long taskHeartbeatTimeOut = conf.getLong(
         MRJobConfig.TASK_TIMEOUT, MRJobConfig.DEFAULT_TASK_TIMEOUT_MILLIS);
     return conf.getLong(MRJobConfig.TASK_PROGRESS_REPORT_INTERVAL,
-        (long) (TASK_REPORT_INTERVAL_TO_TIMEOUT_RATIO * taskHeartbeatTimeOut));`
+        (long) (TASK_REPORT_INTERVAL_TO_TIMEOUT_RATIO * taskHeartbeatTimeOut));
+```
