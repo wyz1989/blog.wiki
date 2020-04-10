@@ -16,8 +16,10 @@ hadoop源码显示Heartbeat（心跳）间隔值为默认取task.timeout的百�
 ```
 ## mapreduce.map.speculative
 > 开启推测执行， AM检测到任务执行慢会重启另外一个任务执行
-## mapreduce.input.fileinputformat.split.maxsize/mapreduce.input.fileinputformat.split.minsize
-> map任务数据切分大小控制
+## 数据分片问题
+> job在读取输入文件的时候会对文件进行分片读取，分片的大小由blockSize和mapreduce.input.fileinputformat.split.minsize, mapreduce.input.fileinputformat.split.maxsize共同决定，计算公式如下：<br>
+    `splitSize = Math.max(minSize, Math.min(maxSize, blockSize)) `
+> 从公式可以看出，如果maxSize设置大于blockSize，那么每个block就是一个分片，否则就会将一个block文件分隔为多个分片，如果block中剩下的一小段数据量小于splitSize，还是认为它是独立的分片。
 ## mapreduce.job.split.metainfo.maxsize
 > 在文件比较细碎比较多的时候，可以适当设置大一点
 
