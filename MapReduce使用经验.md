@@ -14,4 +14,11 @@ hadoop源码显示Heartbeat（心跳）间隔值为默认取task.timeout的百�
         (long) (TASK_REPORT_INTERVAL_TO_TIMEOUT_RATIO * taskHeartbeatTimeOut));
   }
 ```
+## mapreduce.map.speculative
+> 开启推测执行， AM检测到任务执行慢会重启另外一个任务执行
+## mapreduce.input.fileinputformat.split.maxsize/mapreduce.input.fileinputformat.split.minsize
+> map任务数据切分大小控制
+## mapreduce.job.split.metainfo.maxsize
+> 在文件比较细碎比较多的时候，可以适当设置大一点
+
 
