@@ -24,4 +24,10 @@ hadoop源码显示Heartbeat（心跳）间隔值为默认取task.timeout的百�
 > 在文件比较细碎比较多的时候，可以适当设置大一点
 ## CombineTextInputFormat
 > 对小文件进行合并
-
+## 解决Spark并发不稳定问题
+```
+       JavaSparkContext jsc = JavaSparkContext.fromSparkContext(sparkSession.sparkContext());
+       Configuration config = initConfiguration();
+       JavaRDD<Row> rdd =
+            jsc.newAPIHadoopFile(filepath, CombineTextInputFormat.class, LongWritable.class, Text.class, config)
+```
