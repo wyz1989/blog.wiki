@@ -32,8 +32,8 @@ HashShuffleManager 的特点是每一个task都会生成与reduce task个数相�
 #### SortShuffleManager
 SortShuffleManager 同样分为两种模式: 普通模式和 bypass模式  </br>
 ##### 普通模式
-![SortShuffleManager普通模式](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243333.png) </br>
-** 普通模式特点 ** </br>
+![SortShuffleManager普通模式](http://www.2cto.com/uploadfile/Collfiles/20171206/20171206093243332.png) <br>
+** 普通模式特点 ** <br>
 1. 引入5M的内存数据结构
 2. 排序，当内存数据结构超过阈值，会对数据进行排序
 3. 溢写到磁盘的时候，会先写到缓冲区，减少磁盘IO次数
