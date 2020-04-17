@@ -20,3 +20,8 @@
 |面向流 |	面向缓冲 |
 | 阻塞IO |	非阻塞IO |
 | 无 |	选择器 |
+## IO复用(C++)
+1. select
+2. poll
+3. epoll
+> https://blog.csdn.net/qq_25004041/article/details/72303096
