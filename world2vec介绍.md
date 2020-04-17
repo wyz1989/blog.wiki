@@ -15,3 +15,9 @@ word2vec是word-embedding 技术， 用简单三层网络: 表示层、隐藏层
 
 # 参考链接
 1. https://img-blog.csdn.net/20160526193202846
+
+## FastText
+> fastText网络结构和word2Vec是一致，它的主要创新点有两个: <br>
+> 1. 引入了字符级ngram特征 <br>
+> 2. 在计算输出层分类结果的时候引入了分层softmax，加快了softmax分类计算效率 <br>
+> ** fastText 核心思想 ** : 将词向量和ngram向量进行加权平均得到文档向量，然后输入到分层softmax分类器进行分类
