@@ -33,3 +33,8 @@
 2. CAS(比较和替换)：说白了就是读取的时候先记录原始值，再更新的时候先用原始值和内存地址的值进行比较，如果没有变化，说明没有被修改，则修改内存值；比较和替换是原子操作；
 ## 反射机制
 > 动态获取类的方法和属性；参考链接: https://github.com/Snailclimb/JavaGuide/blob/master/docs/java/basic/reflection.md
+## 线程池
+### 结构图
+![线程池](https://camo.githubusercontent.com/00b60348bd119016dd09c1d71d0bf44950172719/68747470733a2f2f696d67636f6e766572742e6373646e696d672e636e2f6148523063446f764c3231354c574a73623263746447387464584e6c4c6d397a6379316a626931695a576c716157356e4c6d467361586c31626d4e7a4c6d4e76625338784f4330314c544d774c7a67304f44497a4d7a4d774c6d70775a773f782d6f73732d70726f636573733d696d6167652f666f726d61742c706e67)
+### 参考链接
+1. https://github.com/Snailclimb/JavaGuide/blob/master/docs/java/Multithread/java%E7%BA%BF%E7%A8%8B%E6%B1%A0%E5%AD%A6%E4%B9%A0%E6%80%BB%E7%BB%93.md
