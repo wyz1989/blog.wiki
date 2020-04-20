@@ -31,4 +31,5 @@
 ## 乐观锁实现机制
 1. 版本号机制: 修改的时候要保证修改version值大于库中的version值；
 2. CAS(比较和替换)：说白了就是读取的时候先记录原始值，再更新的时候先用原始值和内存地址的值进行比较，如果没有变化，说明没有被修改，则修改内存值；比较和替换是原子操作；
-
+## 反射机制
+> 动态获取类的方法和属性；参考链接: https://github.com/Snailclimb/JavaGuide/blob/master/docs/java/basic/reflection.md
