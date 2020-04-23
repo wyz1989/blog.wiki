@@ -31,3 +31,7 @@ hadoop源码显示Heartbeat（心跳）间隔值为默认取task.timeout的百�
        JavaRDD<Row> rdd =
             jsc.newAPIHadoopFile(filepath, CombineTextInputFormat.class, LongWritable.class, Text.class, config)
 ```
+## 避免数据倾斜
+## Combine函数
+## 对数据压缩
+> snappy压缩解决中间产出大的问题
