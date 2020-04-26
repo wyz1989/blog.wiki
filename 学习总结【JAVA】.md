@@ -126,3 +126,15 @@ List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
 1. 字面量
 2. 符号引用
 ![运行时常量池](http://my-blog-to-use.oss-cn-beijing.aliyuncs.com/18-9-14/26038433.jpg)
+### Java对象创建过程
+![对象创建过程](https://my-blog-to-use.oss-cn-beijing.aliyuncs.com/2019-6/Java%E5%88%9B%E5%BB%BA%E5%AF%B9%E8%B1%A1%E7%9A%84%E8%BF%87%E7%A8%8B.png)
+1. 类加载检查
+> 查找常量池中是否能定位到类的符号引用，并检查符号引用指向的类是否被加载。
+2. 分配内存
+> 两种分配内存方式: 指针碰撞、空闲列表
+![https://my-blog-to-use.oss-cn-beijing.aliyuncs.com/2019-6/%E5%86%85%E5%AD%98%E5%88%86%E9%85%8D%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E5%BC%8F.png](分配内存方式)
+3. 初始化0值
+4. 设置对象头
+> 对象头: 对象的hash码、对象的gc年龄、对象属于哪个类的实例、
+5. 执行init方法
+
