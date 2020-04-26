@@ -67,3 +67,21 @@ System.out.println(x.equals(y));// true
 BigDecimal a = new BigDecimal("0.1");
 BigDecimal b = new BigDecimal.valueOf(0.1);
 ```
+### Arrays.asList注意事项
+1. 传递的数组必须是对象数组，而不是基础类型数组
+```
+int[] myArray = { 1, 2, 3 };
+List myList = Arrays.asList(myArray);
+System.out.println(myList.size());//1
+System.out.println(myList.get(0));//数组地址值
+System.out.println(myList.get(1));//报错：ArrayIndexOutOfBoundsException
+int [] array=(int[]) myList.get(0);
+System.out.println(array[0]);//1
+```
+2. 使用集合的add、remove、clear 会抛出异常。原因是Arrays.asList是个适配器模式，转换后数据仍然是数组，且返回的并不是java.util.ArrayList，而是java.util.Arrays的一个内部类，这个内部类没有重写集合的修改方法；
+```
+List myList = Arrays.asList(1, 2, 3);
+myList.add(4);//运行时报错：UnsupportedOperationException
+myList.remove(1);//运行时报错：UnsupportedOperationException
+myList.clear();//运行时报错：UnsupportedOperationException
+```
