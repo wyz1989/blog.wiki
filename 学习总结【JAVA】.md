@@ -85,3 +85,16 @@ myList.add(4);//运行时报错：UnsupportedOperationException
 myList.remove(1);//运行时报错：UnsupportedOperationException
 myList.clear();//运行时报错：UnsupportedOperationException
 ```
+#### 正确转换为list的方式
+1. java1.8
+```
+Integer [] myArray = { 1, 2, 3 };
+List myList = Arrays.stream(myArray).collect(Collectors.toList());
+//基本类型也可以实现转换（依赖boxed的装箱操作）
+int [] myArray2 = { 1, 2, 3 };
+List myList = Arrays.stream(myArray2).boxed().collect(Collectors.toList());
+```
+2. 简单方法
+```
+List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
+```
