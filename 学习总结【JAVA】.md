@@ -135,6 +135,10 @@ List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
 ![https://my-blog-to-use.oss-cn-beijing.aliyuncs.com/2019-6/%E5%86%85%E5%AD%98%E5%88%86%E9%85%8D%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E5%BC%8F.png](分配内存方式)
 3. 初始化0值
 4. 设置对象头
-> 对象头: 对象的hash码、对象的gc年龄、对象属于哪个类的实例、
+> 对象头: 对象的hash码、对象的gc年龄、对象属于哪个类的实例、类型指针（指向类元数据指针）
 5. 执行init方法
+#### 对象的访问定位
+1. 直接指针
+2. 句柄
+
 
