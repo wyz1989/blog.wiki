@@ -111,3 +111,15 @@ List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
 > 方法调用的时候涉及到栈帧压入和弹出，栈帧分配就在虚拟机栈。栈帧: 局部变量表、操作数栈、动态链接、方法出口信息; <br>
 > StackOverFlowError: 栈深度超出JVM运行的最大深度<br>
 > OutOfMemoryError: 虚拟机栈内存耗尽
+#### 堆区
+1. JDK 7以前
+> 新生代（eden,from survivor, to survivor）<br>
+> 老年代 <br>
+> 持久代 <br>
+![堆模型](https://my-blog-to-use.oss-cn-beijing.aliyuncs.com/2019-11/JVM%E5%A0%86%E5%86%85%E5%AD%98%E7%BB%93%E6%9E%84-JDK7.jpg)
+2. JDK 8
+> 新生代 <br>
+> 老年代 <br>
+> 元空间 <br>
+![堆模型JDK8](https://my-blog-to-use.oss-cn-beijing.aliyuncs.com/2019-11/JVM%E5%A0%86%E5%86%85%E5%AD%98%E7%BB%93%E6%9E%84-jdk8.jpg)
+
