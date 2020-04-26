@@ -51,3 +51,19 @@
 2. 破坏请求与保持：一次申请资源
 3. 破坏不剥夺条件：占用一定资源的线程进一步申请资源， 如果申请不到则主动释放占用的资源
 4. 破坏循环等待：按一定顺序申请和释放资源
+### BigDecimal
+> 封装浮点型，然后进行比较操作
+```
+BigDecimal a = new BigDecimal("1.0");
+BigDecimal b = new BigDecimal("0.9");
+BigDecimal c = new BigDecimal("0.8");
+BigDecimal x = a.subtract(b);// 0.1
+BigDecimal y = b.subtract(c);// 0.1
+System.out.println(x.equals(y));// true 
+```
+#### BigDecimal 注意
+1. 避免直接将double转换为BigDecimal，存在精度丢失风险；String转换为BigDecimal。
+```
+BigDecimal a = new BigDecimal("0.1");
+BigDecimal b = new BigDecimal.valueOf(0.1);
+```
