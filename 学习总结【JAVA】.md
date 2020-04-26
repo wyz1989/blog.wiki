@@ -98,3 +98,16 @@ List myList = Arrays.stream(myArray2).boxed().collect(Collectors.toList());
 ```
 List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
 ```
+### JVM
+1. 方法区
+2. 堆区
+3. 虚拟机栈
+4. 程序计数器
+5. 本地方法区
+#### 程序计数器
+1. 字节码解析器通过改变程序计数器来依次读取下一条指令，控制代码执行流程
+2. 多线程时候，记录当前线程执行的位置，便于切换回来的时候知道从哪条指令开始执行
+#### 虚拟机栈
+> 方法调用的时候涉及到栈帧压入和弹出，栈帧分配就在虚拟机栈。栈帧: 局部变量表、操作数栈、动态链接、方法出口信息; <br>
+> StackOverFlowError: 栈深度超出JVM运行的最大深度<br>
+> OutOfMemoryError: 虚拟机栈内存耗尽
