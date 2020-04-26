@@ -122,4 +122,7 @@ List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
 > 老年代 <br>
 > 元空间 <br>
 ![堆模型JDK8](https://my-blog-to-use.oss-cn-beijing.aliyuncs.com/2019-11/JVM%E5%A0%86%E5%86%85%E5%AD%98%E7%BB%93%E6%9E%84-jdk8.jpg)
-
+#### 运行时常量池
+1. 字面量
+2. 符号引用
+![运行时常量池](http://my-blog-to-use.oss-cn-beijing.aliyuncs.com/18-9-14/26038433.jpg)
