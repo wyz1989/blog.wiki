@@ -160,3 +160,5 @@ List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
 > 类卸载满足条件：1) 类实例都被gc 2）类没有被引用 3）类加载器实例被GC；
 ### Java类结构
 > https://github.com/Snailclimb/JavaGuide/blob/master/docs/java/jvm/%E7%B1%BB%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84.md
+###参考链接
+1. 【JVM】 https://github.com/Snailclimb/JavaGuide/blob/master/docs/java/jvm/%5B%E5%8A%A0%E9%A4%90%5D%E5%A4%A7%E7%99%BD%E8%AF%9D%E5%B8%A6%E4%BD%A0%E8%AE%A4%E8%AF%86JVM.md
