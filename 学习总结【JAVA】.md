@@ -162,3 +162,54 @@ List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
 > https://github.com/Snailclimb/JavaGuide/blob/master/docs/java/jvm/%E7%B1%BB%E6%96%87%E4%BB%B6%E7%BB%93%E6%9E%84.md
 ###参考链接
 1. 【JVM】 https://github.com/Snailclimb/JavaGuide/blob/master/docs/java/jvm/%5B%E5%8A%A0%E9%A4%90%5D%E5%A4%A7%E7%99%BD%E8%AF%9D%E5%B8%A6%E4%BD%A0%E8%AE%A4%E8%AF%86JVM.md
+### 自定义序列化和反序列化
+- 以HashSet源码为例
+1. 需要实现Serializable接口
+```
+public class HashSet<E> extends AbstractSet<E> implements Set<E>, Cloneable, Serializable {
+....
+}
+```
+2. 需要重写writeObject和readObject
+```
+    private void writeObject(ObjectOutputStream s) throws IOException {
+        s.defaultWriteObject();
+        s.writeInt(this.map.capacity());
+        s.writeFloat(this.map.loadFactor());
+        s.writeInt(this.map.size());
+        Iterator var2 = this.map.keySet().iterator();
+
+        while(var2.hasNext()) {
+            E e = var2.next();
+            s.writeObject(e);
+        }
+
+    }
+
+    private void readObject(ObjectInputStream s) throws IOException, ClassNotFoundException {
+        s.defaultReadObject();
+        int capacity = s.readInt();
+        if (capacity < 0) {
+            throw new InvalidObjectException("Illegal capacity: " + capacity);
+        } else {
+            float loadFactor = s.readFloat();
+            if (loadFactor > 0.0F && !Float.isNaN(loadFactor)) {
+                int size = s.readInt();
+                if (size < 0) {
+                    throw new InvalidObjectException("Illegal size: " + size);
+                } else {
+                    capacity = (int)Math.min((float)size * Math.min(1.0F / loadFactor, 4.0F), 1.07374182E9F);
+                    this.map = (HashMap)(this instanceof LinkedHashSet ? new LinkedHashMap(capacity, loadFactor) : new HashMap(capacity, loadFactor));
+
+                    for(int i = 0; i < size; ++i) {
+                        E e = s.readObject();
+                        this.map.put(e, PRESENT);
+                    }
+
+                }
+            } else {
+                throw new InvalidObjectException("Illegal load factor: " + loadFactor);
+            }
+        }
+    }
+```
