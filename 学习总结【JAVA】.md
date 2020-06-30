@@ -269,3 +269,14 @@ public class TicketLockV2 {
     }
 }
 ```
+### Vecotr/ArrayList/LinkedList区别
+1. 三者都是实现了List接口
+2. arrayList数据结构是数组，支持随机访问，线程不安全
+3. LinkedList数据结构是双向链表，线程不安全
+4. vector数据结构是数组，支持随机访问，通过synchronized关键字作用于方法的方式实现线程安全
+### HashMap/HashTable/LinkedHashMap/TreeMap
+1. 都是实现了Map接口
+2. HashMap 1.8以后数据结构: 数组+链表+红黑树， 线程不安全
+3. HashTable 数据结构: 数组+链表， 通过synchronized实现线程安全
+4. LinkedHashMap 继承HashMap 数据结构: 数组+链表+红黑树，同时维护双向链表，保证插入顺序；参考链接: https://www.imooc.com/article/22931
+5. TreeMap 数据结构：红黑树
