@@ -285,4 +285,6 @@ public class TicketLockV2 {
 2. HashSet底层是HashMap实现
 3. LinkedHashSet是HashSet的子类
 4. TreeSet底层是红黑树实现，底层是TreeMap
-
+### ConcurrentHashMap
+1. jdk 1.7以前用分段锁来保证线程安全
+2. jdk 1.8后采用 CAS 和 synchronized 来保证线程安全，数据结构和HashMap类似，只锁红黑树或者Node链表的首节点，来保证线程安全
