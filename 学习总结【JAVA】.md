@@ -215,3 +215,57 @@ public class HashSet<E> extends AbstractSet<E> implements Set<E>, Cloneable, Ser
 ```
 ### 可重入锁
 > 广义上的可重入锁指的是可重复可递归调用的锁，在外层使用锁之后，在内层仍然可以使用，并且不发生死锁（前提得是同一个对象或者class），这样的锁就叫做可重入锁。ReentrantLock和synchronized都是可重入锁
+### 自旋锁
+> 单线程获取锁的时候，如果锁被占用，则循环等待；<br> 
+> 缺点: <br>
+1. 不公平，线程饥饿
+2. 循环等待cpu有可能飙升
+> 优点: <br>
+1. 始终在用户态，线程active，不用用户态和内核态来回切换，速度快
+```
+
+public class SpinLock {
+    private AtomicReference<Thread> cas = new AtomicReference<Thread>();
+    public void lock() {
+        Thread current = Thread.currentThread();
+        // 利用CAS
+        while (!cas.compareAndSet(null, current)) {
+            // DO nothing
+        }
+    }
+    public void unlock() {
+        Thread current = Thread.currentThread();
+        cas.compareAndSet(current, null);
+    }
+}
+```
+#### TicketLock解决不公平问题
+```
+public class TicketLockV2 {
+    /**
+     * 服务号
+     */
+    private AtomicInteger serviceNum = new AtomicInteger();
+    /**
+     * 排队号
+     */
+    private AtomicInteger ticketNum = new AtomicInteger();
+    /**
+     * 新增一个ThreadLocal，用于存储每个线程的排队号
+     */
+    private ThreadLocal<Integer> ticketNumHolder = new ThreadLocal<Integer>();
+    public void lock() {
+        int currentTicketNum = ticketNum.incrementAndGet();
+        // 获取锁的时候，将当前线程的排队号保存起来
+        ticketNumHolder.set(currentTicketNum);
+        while (currentTicketNum != serviceNum.get()) {
+            // Do nothing
+        }
+    }
+    public void unlock() {
+        // 释放锁，从ThreadLocal中获取当前线程的排队号
+        Integer currentTickNum = ticketNumHolder.get();
+        serviceNum.compareAndSet(currentTickNum, currentTickNum + 1);
+    }
+}
+```
