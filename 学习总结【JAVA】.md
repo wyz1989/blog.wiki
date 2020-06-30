@@ -279,10 +279,10 @@ public class TicketLockV2 {
 2. HashMap 1.8以后数据结构: 数组+链表+红黑树， 线程不安全
 3. HashTable 数据结构: 数组+链表， 通过synchronized实现线程安全
 4. LinkedHashMap 继承HashMap 数据结构: 数组+链表+红黑树，同时维护双向链表，保证插入顺序；参考链接: https://www.imooc.com/article/22931
-5. TreeMap 数据结构：红黑树
+5. TreeMap 数据结构：红黑树, 实现了SortedMap 使得TreeMap有能按照key排序的能力，默认是升序
 ### HashSet/LinkedHashSet/TreeSet
 1. 三者都实现了Set接口
 2. HashSet底层是HashMap实现
 3. LinkedHashSet是HashSet的子类
-4. TreeSet底层是红黑树实现
+4. TreeSet底层是红黑树实现，底层是TreeMap
 
