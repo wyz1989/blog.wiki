@@ -10,3 +10,10 @@
 1. 队列模型: 生产者消费者，队列存储消息，消息只能被当个消费者消费
 2. 发布-订阅模型<br>
 ![kafka消息模型](https://my-blog-to-use.oss-cn-beijing.aliyuncs.com/2019-11/%E5%B9%BF%E6%92%AD%E6%A8%A1%E5%9E%8B21312.png)
+## Kafka多分区(partition)和多副本的好处
+1. 负载均衡
+2. 备份容灾
+## Zookeeper在Kafka集群中的作用
+1. 元数据管理，注册Broker
+2. 注册topic
+3. 负载均衡
