@@ -290,3 +290,14 @@ public class TicketLockV2 {
 ### ConcurrentHashMap
 1. jdk 1.7以前用分段锁来保证线程安全
 2. jdk 1.8后采用 CAS 和 synchronized 来保证线程安全，数据结构和HashMap类似，只锁红黑树或者Node链表的首节点，来保证线程安全
+### 装箱和拆箱
+> 装箱:将基础类型转换封装类型，如通过调用Integer.valueOf实现；拆箱:将封装类型转换为基础类型，如通过Integer.intValue实现。
+```
+public class Main {
+    public static void main(String[] args) {
+         
+        Integer i = 10;
+        int n = i;
+    }
+}
+```
