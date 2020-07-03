@@ -126,6 +126,8 @@ List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
 1. 字面量
 2. 符号引用
 ![运行时常量池](http://my-blog-to-use.oss-cn-beijing.aliyuncs.com/18-9-14/26038433.jpg)
+#### 参考链接
+> java变量所处内存区域: https://juejin.im/post/5b7d69e4e51d4538ca5730cb
 ### Java对象创建过程
 ![对象创建过程](https://my-blog-to-use.oss-cn-beijing.aliyuncs.com/2019-6/Java%E5%88%9B%E5%BB%BA%E5%AF%B9%E8%B1%A1%E7%9A%84%E8%BF%87%E7%A8%8B.png)
 1. 类加载检查
