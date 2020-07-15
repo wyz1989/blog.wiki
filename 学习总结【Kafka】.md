@@ -27,3 +27,6 @@
 > 每个目录下存放着一些segement file， segment file是kafka最小存储文件， 一个segment包括两个文件.index和.log文件；<br>
 
 ![segment file](https://snailclimb.gitee.io/javaguide/media/pictures/kafka/segment%E6%98%AFkafka%E6%96%87%E4%BB%B6%E5%AD%98%E5%82%A8%E7%9A%84%E6%9C%80%E5%B0%8F%E5%8D%95%E4%BD%8D.png)
+## 消息组
+> 当生产者的生产速率大于消费者消费速度时候，可以考虑通过水平扩展的方式增加消费者中的消费者。<br>
+> 如果应用需要读取全量消息，那么请为该应用设置一个消费组；如果该应用消费能力不足，那么可以考虑在这个消费组里增加消费者
