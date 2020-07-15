@@ -34,3 +34,6 @@
 1. kafka只保证partition内消息有序，不保证消息全局有序
 2. kafka只有消息过期才会删除，理论上在过期时间到达前消息都可以被重复消费
 3. partition会为每个consumer记录一个消费到的位置偏移
+## kafka如何保证消息有序
+1. 一个topic只设计一个partition
+2. 发送消息的时候指定key/partition
