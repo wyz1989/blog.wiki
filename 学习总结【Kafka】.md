@@ -18,4 +18,11 @@
 2. 注册topic
 3. 负载均衡
 ## 消息存储
-> 消息存储在文件系统中，目录结构: topic名-partition_id
+> 消息存储在文件系统中，目录结构: topic名-partition_id, 如下所示:<br>
+```
+    | --topic1-0
+    | --topic2-0
+    | --topic2-1
+```
+> 每个目录下存放着一些segement file， segment file是kafka最小存储文件， 一个segment包括两个文件.index和.log文件；
+![https://snailclimb.gitee.io/javaguide/media/pictures/kafka/segment%E6%98%AFkafka%E6%96%87%E4%BB%B6%E5%AD%98%E5%82%A8%E7%9A%84%E6%9C%80%E5%B0%8F%E5%8D%95%E4%BD%8D.png](segment file)
