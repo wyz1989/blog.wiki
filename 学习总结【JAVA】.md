@@ -309,4 +309,9 @@ public class Main {
 2. 扩展类加载器：加载java扩展类
 3. 系统类加载器：通过classpath去加载java类
 4. 用户自定义加载器
-
+## TODO
+1. MESI(缓存一致性协议)
+> volatile 保证线程可见性，8大原子操作，缓存一致性，总线嗅探，总线嗅探到变量被修改，那么其他线程对于该变量的使用缓存失效；
+2. AQS
+> state, CLH变体队列，LockSupport.park和LockSupport.unpark
+3. 
